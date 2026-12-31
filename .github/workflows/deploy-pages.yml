@@ -1,0 +1,39 @@
+name: Deploy web app to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild site bundle
+        run: |
+          set -e
+          cat farah.xz.b64.* > farah.xz.b64
+          base64 -d farah.xz.b64 > farah.xz
+          echo "c0f538195932f78ec93a057e72f824f7d9fa935e76ac6d6f7aed3869a5c9cfe5  farah.xz" | sha256sum -c -
+          mkdir _site
+          tar -xJf farah.xz -C _site
+          ls -la _site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
