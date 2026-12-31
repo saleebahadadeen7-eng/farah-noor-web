@@ -32,6 +32,7 @@ jobs:
           tar -xJf qf2.xz -C _site
           cp sw-v3.js _site/farah/sw.js
           python3 apply_v4.py _site/farah/app.js
+          python3 apply_v5.py _site/farah/app.js
           node --check _site/farah/app.js
           ls -la _site/farah
       - uses: actions/configure-pages@v5
