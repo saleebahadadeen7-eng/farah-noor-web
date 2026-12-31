@@ -30,6 +30,7 @@ jobs:
           echo "1f3e438ea8746c53fa768d05cd3c1d0fec7f420196bc90ae97c88ba501e93161  qf2.xz" | sha256sum -c -
           mkdir _site
           tar -xJf qf2.xz -C _site
+          cp sw-v3.js _site/farah/sw.js
           ls -la _site/farah
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
