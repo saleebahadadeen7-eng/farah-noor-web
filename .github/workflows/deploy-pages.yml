@@ -22,6 +22,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: TTS probe
+        run: |
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36"
+          curl -sS -A "$UA" -e "https://translate.google.com/" -o /tmp/t1.mp3 -w "api.googleapis: %{http_code} %{content_type} %{size_download}\n" "https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ar&q=%D8%A8%D8%A7%D8%A1" || true
+          curl -sS -A "$UA" -e "https://translate.google.com/" -o /tmp/t2.mp3 -w "google.com+tparams: %{http_code} %{content_type} %{size_download}\n" "https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ar&total=1&idx=0&textlen=3&q=%D8%A8%D8%A7%D8%A1" || true
+          curl -sS -A "$UA" -o /tmp/t3.mp3 -w "no-referer: %{http_code} %{content_type} %{size_download}\n" "https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ar&q=%D8%A8%D8%A7%D8%A1" || true
+          ls -la /tmp/t1.mp3 /tmp/t2.mp3 /tmp/t3.mp3
+          head -c 200 /tmp/t1.mp3 | strings | head -5
       - name: Rebuild site bundle
         run: |
           set -e
