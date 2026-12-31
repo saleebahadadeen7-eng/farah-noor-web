@@ -33,8 +33,12 @@ jobs:
           cp sw-v3.js _site/farah/sw.js
           python3 apply_v4.py _site/farah/app.js
           python3 apply_v5.py _site/farah/app.js
+          python3 apply_v6.py _site/farah/app.js
           node --check _site/farah/app.js
-          ls -la _site/farah
+          mkdir -p _site/farah/audio
+          curl -fsSL --retry 3 -A "FarahNoorApp/1.0 (educational braille app)" "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/09/Applause_ii.ogg/Applause_ii.ogg.mp3" -o _site/farah/audio/applause.mp3 || echo "applause download failed"
+          curl -fsSL --retry 3 -A "FarahNoorApp/1.0 (educational braille app)" "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/6b/Baby_Laugh.ogg/Baby_Laugh.ogg.mp3" -o _site/farah/audio/laugh.mp3 || echo "laugh download failed"
+          ls -la _site/farah _site/farah/audio
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
