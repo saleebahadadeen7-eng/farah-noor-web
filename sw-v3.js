@@ -1,7 +1,7 @@
 'use strict';
 
 /* فرح والنور: عامل الخدمة للعمل دون إنترنت */
-const CACHE_NAME = 'farah-noor-v3';
+const CACHE_NAME = 'farah-noor-v4';
 const ASSETS = [
   './',
   './index.html',
@@ -43,7 +43,7 @@ self.addEventListener('fetch', function (event) {
   if (url.origin !== self.location.origin) return;
 
   event.respondWith(
-    fetch(event.request).then(function (response) {
+    fetch(event.request, { cache: 'no-store' }).then(function (response) {
       if (response && response.ok && response.type === 'basic') {
         const copy = response.clone();
         caches.open(CACHE_NAME).then(function (cache) {
