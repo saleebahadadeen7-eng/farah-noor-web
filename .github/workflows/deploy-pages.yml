@@ -22,6 +22,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Inspect parts
+        run: for f in farah.xz.b64.*; do echo "$f $(wc -c < $f) $(sha256sum $f | cut -c1-16)"; done
       - name: Rebuild site bundle
         run: |
           set -e
